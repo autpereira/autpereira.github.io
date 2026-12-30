@@ -1,98 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:image" content="https://media.licdn.com/dms/image/D4E03AQGkyRklEtmmxw/profile-displayphoto-shrink_800_800/0/1694917754396?e=2147483647&v=beta&t=xVTXysAQqIQOdPexEsgQtYCfC47i06tKtolvx5LSnjE" /> 
-    <meta property="og:url" content="autumnpereira.com" /> 
-    <title>Autumn Pereira</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="resources/autumn logo.png">
-    <style>
-    #section-1 {
-        margin: 6vw 8vw;
-        display: flex;
-        justify-content: space-between;
-    }
-    #intro-text {
-        font-size: 1vw;
-        line-height: 150%;
-        margin-right: 3vw;
-    }
-    #autumn-portrait {
-        width: 26vw;
-        border-radius: 2.5vw;
-    }
-    #cornell-logo {
-        width: 7vw;
-    }
-    #intro-links-bar {
-        font-size: 2vw;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    #intro-links-bar-item {
-        margin: 6vw 2vw;
-        color: #9FB5A5;
-        text-decoration: none;
-        border-bottom: 0.5px solid;
-    }
- 
-    #section-4 {
-        text-align: center;
-        font-size: 1.6vw;
-        line-height: 150%;
-        background-color: #F0E5D0;
-        border-radius: 6vw 6vw 0 0;
-        padding: 4vw 8vw;
-    }
-    #section-4 a {
-        color: #81ad8d;
-        font-size: 1.6vw;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autumn Pereira | PhD Candidate</title>
+<meta name="description" content="Autumn Pereira, PhD candidate, School of Integrative Plant Science, Cornell University.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F5F6F3; --ink:#1B2430; --muted:#5B6673; --line:#D6DAD4; --accent:#2F5D8C; --soft:#E9ECE6;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#161B22;--ink:#E6E9ED;--muted:#9AA5B1;--line:#2D3541;--accent:#8DB6E0;--soft:#1F2630}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1060px;margin:0 auto;min-height:100vh}
+aside{padding:56px 32px;position:sticky;top:0;align-self:start;height:100vh}
+.name{font:600 24px/1.2 var(--serif);margin:0 0 4px}
+.role{font:14px/1.5 var(--sans);color:var(--muted);margin:0 0 36px}
+nav{display:flex;flex-direction:column;gap:2px;font:500 15px var(--sans)}
+nav a{color:var(--muted);text-decoration:none;padding:7px 0 7px 14px;border-left:2px solid var(--line)}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--ink);border-left-color:var(--accent)}
+main{padding:56px 32px 96px 16px;max-width:760px}
+section{display:none}
+section.active{display:block}
+h1{font:600 34px/1.2 var(--serif);margin:0 0 24px}
+h2{font:600 22px/1.3 var(--serif);margin:40px 0 10px}
+p{margin:0 0 16px;max-width:66ch}
+.meta,.small{font:14px/1.5 var(--sans);color:var(--muted)}
+.hero{display:flex;gap:28px;align-items:center;margin-bottom:28px}
+.photo{width:150px;height:150px;border-radius:50%;object-fit:cover;flex:none;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font:600 40px var(--serif);color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 15px var(--sans);margin-top:8px}
+.pub{padding:14px 0;border-top:1px solid var(--line)}
+.pub:last-child{border-bottom:1px solid var(--line)}
+.pub .t{font-weight:600}
+.pub .a,.pub .v{margin:0}
+.pub .v{font-style:italic;color:var(--muted)}
+.pub .l{font:14px var(--sans);margin-top:4px}
+.yr{font:600 15px var(--sans);color:var(--muted);margin:36px 0 8px}
+.proj{border-left:2px solid var(--accent);padding:2px 0 2px 20px;margin:0 0 32px}
+.proj h2{margin:0 0 4px}
+.tags{font:13px var(--sans);color:var(--muted);margin:0 0 8px}
+.cv-row{display:grid;grid-template-columns:110px 1fr;gap:16px;margin-bottom:16px}
+.cv-row .when{font:14px/1.9 var(--sans);color:var(--muted)}
+.btn{display:inline-block;font:500 15px var(--sans);padding:9px 16px;border:1px solid var(--accent);border-radius:4px;text-decoration:none}
+.btn:hover{background:var(--accent);color:var(--bg)}
+.note{background:var(--soft);padding:10px 14px;border-radius:4px;font:14px/1.5 var(--sans);color:var(--muted);margin-bottom:24px}
+@media (max-width:760px){
+  .layout{display:block}
+  aside{position:static;height:auto;padding:24px 20px 0}
+  .role{margin-bottom:16px}
+  nav{flex-direction:row;flex-wrap:wrap;gap:4px 18px}
+  nav a{border-left:0;border-bottom:2px solid var(--line);padding:6px 0}
+  nav a[aria-current="page"]{border-bottom-color:var(--accent)}
+  main{padding:28px 20px 64px}
+  .hero{flex-direction:column;align-items:flex-start}
+  .cv-row{grid-template-columns:1fr;gap:0}
+}
 </style>
-
 </head>
 <body>
-    <div id="website-header">
-        <div id="website-title">Autumn <b>Pereira</b> </div>
-        <div id="nav-bar">
-            <a id="nav-item-current-page" href="index.html">Home</a>
-            <a id="nav-item" href="projects.html">Projects</a>
-            <!-- <a id="nav-item" href="outreach.html">Outreach</a> -->
-            <a id="nav-item" target="_blank" href="resources/Autumn-Pereira-CV-Feb-2024.pdf"> CV <img id="external-link-icon" src="resources/extrernal link icon.png"> </a>
-            <a id="nav-item" href="contact.html">Contact</a>
-        </div>
+<div class="layout">
+<aside>
+  <p class="name">Autumn Pereira</p>
+  <p class="role">PhD Candidate, Cornell University<br>Associate Statistician (A.Stat.), Statistical Society of Canada</p>
+  <nav aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#publications">Publications</a>
+    <a href="#projects">Projects</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#cv">CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</aside>
+
+<main>
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="photo" src="autumn portrait.jpg"></div>
+    <div>
+      <p style="margin:0">I am a fourth-year PhD candidate at Cornell University under the supervision of Dr. Jenny Kao-Kniffin. My work centers around linking microbiome composition and function with measurements of environmental chemistry to understand changing biogeochemical cycles in systems under anthropogenic influence, and implications for global climate change.</p>
     </div>
-    
-    <div id="section-1">
-        <div>
-            <div id="intro-text">
-                <p>As a PhD student under the mentorship of Jenny Kao-Kniffin, my current research work focuses on microbial dynamics in rice growing systems, and the impacts of these microbial communities on methane emissions from these environments.
-</p>
-                <p>More broadly, my research interests lie primarily in how soil microbial communities shape larger biogeochemical processes, and the release of greenhouse gases from terrestrial ecosystems. I am also interested in leveraging soil microbial communities to increase soil ecosystem services, by promoting the assembly of beneficial microbiomes.
-</p>
-            </div>
-            <div id="intro-links-bar">
-                <a id="intro-links-bar-item" target="_blank" href="https://www.linkedin.com/in/autumn-pereira-a022281a5/">LinkedIn</a>
-                <img id="cornell-logo" src="/resources/cornell logo.png">
-                <a id="intro-links-bar-item" target="_blank" href="https://orcid.org/0009-0009-4960-3068?fbclid=IwAR2hTw5etwtiuk0D2rh6ucry27uVEa794iWQQ1B5JypKyLlTUAsPf4cLgyI">ORCID</a>
-            </div>
-        </div>
-        <div>
-            <img id="autumn-portrait" src="/resources/autumn portrait.jpeg">
-        </div>
-    </div>
+  </div>
+  <div class="links" style="margin:0 0 8px">
+    <a href="https://orcid.org/0009-0009-4960-3068">ORCID</a>
+    <a href="https://scholar.google.com/citations?user=HynhQ7oAAAAJ&hl=en">Google Scholar</a>
+    <a href="https://www.linkedin.com/in/autumn-pereira-a022281a5/">LinkedIn</a> <a href="https://bsky.app/profile/autpereira.bsky.social">BlueSky</a>
+  </div>
+  <h2>Research interests</h2>
+  <p>My research pairs measurements of environmental microbiology and chemistry to better understand how ecosystems are responding to management practices and disturbance, and what these responses mean for the future of our planet. I use diverse sequencing strategies (metagenomic and amplicon sequencing approaches in both short and long read platforms) to characterize microbial communities and standardized environmental chemistry protocols (ex: flux chamber measurement of greenhouse gas emissions) to collect in situ measurements of plant and ecosystem responses.</p>
+  <h2>Dissertation</h2>
+  <p><em>Getting to the Root of the Issue: </em>Evaluating links between rhizosphere microbiomes, plant performance, and ecosystem processes in regenerative agricultural systems. <br>Advised by <a href="#">Jenny Kao-Kniffin</a> <br>Expected defense: July 2027.</p>
+  <h2>Background</h2>
+  <p>Before starting my graduate training at Cornell, I earned a Bachelor of Science from McGill University with a Joint Major in Biology and Mathematics, and was listed on the Dean's Multidisciplinary Research List. I was fortunate to explore environmental science through my publshed honours thesis <em>Linking <em>Microcystis</em> Genomic Variation to Cyanotoxin Concentrations Through Genome- Resolved Metagenomics</em> supervised by Dr. B. Jesse Shapiro, as well as my undergraduate research project <em>Spatiotemporal Variation in Phosphatase Activity in an Ombrotrophic Peatland</em> supervised by Dr. Christian von Sperber. I have also been a part of the Statistical Society of Canada as an accredited associate statistician (A.Stat.) since October 2026.</p>
+</section>
 
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <h1>Publications</h1>
+  <p class="meta">Full list on <a href="https://scholar.google.com/citations?user=YOURID">Google Scholar</a>. Bold marks my name.</p>
+  <p class="yr">2026</p>
+  <div class="pub">
+    <p class="t">Linking <em>Microcystis</em> Genomic Variation to Cyanotoxin Concentrations Through Genome-Resolved Metagenomics</p>
+    <p class="a"><strong>A Pereira</strong>, F Martínez-Jerónimo, D P Fewer, D F Simon, M Hernández-Zamora, L Martínez-Jerónimo, P Antuna-González, G Munoz, S Sauvé, B J Shapiro, N Tromas</p>
+    <p class="v">ISME Communications. || <a href="https://doi.org/10.1093/ismeco/ycag352">doi.org/10.1093/ismeco/ycag352</a></p>
 
-    <div id="section-4">
-        <p>I’m always interested in connecting to talk about science, and how to use systems-level thinking to improve our understanding of the links between microbiology, biogeochemical cycling and climate change.</p>
-        <p>If you’re interested in chatting, feel free to <a href="contact.html">reach out</a>!</p>
-    </div>
+  </div>
+  <p class="yr">2025</p>
+  <div class="pub">
+    <p class="t">Rice farming for climate change adaptation in the Northeastern United States</p>
+    <p class="a">C Liao, J Kao-Kniffin, M Reid, W Zhang, P Tshabalala, E Andrus, Z Butler-Jones, J LaPoint, S Zhou, R Rafols, S Shin, M Ichihara, <strong>A Pereira</strong>, N Butler, Y Tu, S R McCouch</p>
+    <p class="v">PNAS || <a href="https://doi.org/10.1073/pnas.2402181122"> doi.org/10.1073/pnas.2402181122</a></p>
+<p></p>
+  <div>
+    <p class="t">Metagenomic insights into cyanotoxin dynamics in a Mexican subtropical lake</p>
+    <p class="a">N Tromas, D F Simon, N Fortin, M Hernández-Zamora, <strong>A Pereira</strong>, A Mazza, S Messina-Pacheco, M Levesque, L Martínez-Jerónimo, P Antuna-González, G Munoz, B J Shapiro, S Sauvé, F Martínez-Jerónimo</p>
+    <p class="v">Chemosphere || <a href="https://doi.org/10.1016/j.chemosphere.2025.144285"> doi.org/10.1016/j.chemosphere.2025.144285</a></p>
+  </div>
+</section>
 
+<!-- PROJECTS -->
+<section id="projects">
+  <h1>Projects</h1>
+  <p>I've been fortunate to have the opportunity to work across diverse systems, pairing microbiome and environmental chemistry measurements to better understand system-level dynamics</p>
+  <div class="proj">
+    <h2>Microbiome-Informed Strategies for Methane Emission Reduction from Rice Agriculture</h2>
+    <p class="tags">Role: Graduate Researcher </p>
+    <p>Continued rice agriculture is critical for supporting global food security, however standard rice growing practices account for nearly 10% of human-made methane emissions annually. This work assesses strategies for methane reduction from rice agriculture, with direct insight to the impact of these strategies on methane-cycling microorganisms which are ultimately responsible for the net release of methane from these ecosystems.</p>
 
-    
+  </div>
+  <div class="proj">
+    <h2>Fine-Scale Genomic Analysis of <em>in situ</em> Cyanobacterial Populations for Improved Understanding of  Bloom Formation and Toxin Release</h2>
+    <p class="tags">Role: Undergraduate Researcher and Collaborator</p>
+    <p>Cyanobacterial blooms have been increasing as a result of anthropogenic pressures and industrialization, leading to reduced water quality and toxin release in many bloom-affected lakes. This work pairs measurements of toxin concentrations and environmental chemistry with fine-scale genomic analysis of the bloom-forming communities to allow for increased understanding of the drivers of bloom formation and toxin release in freshwater systems.</p>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section id="teaching">
+  <h1>Teaching</h1>
+  <div class="cv-row">
+    <div class="when">Spring 2027</div>
+      <div>
+        <strong>Instructor</strong>, BIOG 1250: Microbes in a Changing World.<em> Cornell University</em><br><span class="small"> This one-credit seminar course allows students to explore how our understanding of microbial communities are changing with new sequencing technologies and analysis platforms, and how changes in human health, global climate, and anthropogenic activities are shaping microbiomes across diverse systems.</span>
+      </div>
+  </div>
+  <div class="cv-row"></div>
+  <div>
+    <strong>Instructor</strong>, BIOG 1250: Viruses: Villains or Vital?<em> Cornell University</em><br><span class="small"> This one-credit seminar course provides an introduction to virus biology, and highlights the detrimental and beneficial roles of viruses for human health and the environment.</span>
+  </div>
+  <p></p>
+    <div class="cv-row">
+    <div class="when">Summer 2026</div>
+      <div>
+        <strong>Invited Speaker</strong>, GEOG 495: Field Studies- Physical Geography.<em> McGill University</em><br><span class="small"> This course introduces students to key field sampling techniques in physical geograpgy. During my invited talk, I described the methods I use for for analyzing soil microbiome and gas flux data in my own research, and how these methods have translated to insight in my research projects.</span>
+      </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv">
+  <h1>CV</h1>
+  <p><a class="btn" href="Autumn-Pereira-CV-Feb-2024.pdf">Download full CV (PDF)</a></p>
+  <p class="small">Last updated November 2026.</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h1>Contact</h1>
+   <div class="photo" src="autumn contact photo.jpg"></div>
+  <p></p>
+  <p><strong>Email:</strong> arp288 [at] cornell [dot] edu</a></p>
+  <p><strong>Office:</strong> G49 Plant Science Building, Cornell University, Ithaca, NY</p>
+  <div class="links" style="margin:0 0 8px">
+    <a href="https://orcid.org/0009-0009-4960-3068">ORCID</a>
+    <a href="https://scholar.google.com/citations?user=HynhQ7oAAAAJ&hl=en">Google Scholar</a>
+    <a href="https://www.linkedin.com/in/autumn-pereira-a022281a5/">LinkedIn</a> <a href="https://bsky.app/profile/autpereira.bsky.social">BlueSky</a>
+  </div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  var ids=['home','publications','projects','teaching','cv','contact'];
+  var titles={home:'Your Name | PhD Candidate',publications:'Publications | Your Name',projects:'Projects | Your Name',teaching:'Teaching | Your Name',cv:'CV | Your Name',contact:'Contact | Your Name'};
+  function show(){
+    var h=(location.hash||'#home').slice(1);
+    if(ids.indexOf(h)<0)h='home';
+    ids.forEach(function(id){document.getElementById(id).classList.toggle('active',id===h)});
+    document.querySelectorAll('nav a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    document.title=titles[h];
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
 </body>
 </html>
